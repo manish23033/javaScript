@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dragon Cursor</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  cursor: none; /* hide default cursor */
+}
+
+#dragon {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: url('dragon.png') center/contain no-repeat;
+  filter: drop-shadow(0 0 10px lime) drop-shadow(0 0 20px lime);
+  pointer-events: none; /* so it doesn’t block mouse */
+  transition: filter 0.2s ease;
+}
+</style>
+</head>
+<body>
+  <div id="dragon"></div>
+
+<script>
+// track mouse position
+let mouseX = 0, mouseY = 0;
+
+window.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+// continuously update dragon glow and position
+const updateDragonGlow = () => {
+  const dragon = document.getElementById('dragon');
+  
+  // follow mouse
+  dragon.style.left = mouseX - dragon.offsetWidth / 2 + 'px';
+  dragon.style.top  = mouseY - dragon.offsetHeight / 2 + 'px';
+
+  // animate glow (optional pulse)
+  const glowSize = 10 + Math.sin(Date.now() / 200) * 10;
+  dragon.style.filter =
+    `drop-shadow(0 0 ${glowSize}px lime) drop-shadow(0 0 ${glowSize * 2}px lime)`;
+
+  requestAnimationFrame(updateDragonGlow);
+};
+
+// start the loop
+updateDragonGlow();
+</script>
+</body>
+</html>

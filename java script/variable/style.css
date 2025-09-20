@@ -1,0 +1,18 @@
+html,body{
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.yellow{ 
+    background-color: yellow;
+    color: white;
+}
+.red{
+ background-color: red;
+ color: red;
+}
+.text-dark{
+    color: black;
+}

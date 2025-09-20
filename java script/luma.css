@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  cursor: none; /* hide default cursor */
+}
+
+#dragon {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: url('dragon.png') center/contain no-repeat;
+  filter: drop-shadow(0 0 10px lime) drop-shadow(0 0 20px lime);
+  pointer-events: none; /* so it doesn’t block mouse */
+  transition: filter 0.2s ease;
+}
